@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f8f5">
+  <title>创意猎手 · 灵感工作台</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%232b6550'/%3E%3Cpath d='M20 8l3.5 8.5L32 20l-8.5 3.5L20 32l-3.5-8.5L8 20l8.5-3.5z' fill='%23dcedbd'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#workspace">跳到灵感工作区</a>
+  <aside class="rail" aria-label="工作台快捷入口">
+    <a class="rail-logo" href="#" aria-label="创意猎手首页"><span data-icon="sparkles"></span></a>
+    <div class="rail-divider"></div>
+    <button class="rail-button active" data-view="all" title="全部灵感" aria-label="全部灵感" aria-pressed="true"><span data-icon="grid"></span></button>
+    <button class="rail-button" data-view="pending" title="待评阅" aria-label="待评阅" aria-pressed="false"><span data-icon="inbox"></span></button>
+    <button class="rail-button" data-view="liked" title="已认可" aria-label="已认可" aria-pressed="false"><span data-icon="heart"></span></button>
+    <div class="rail-bottom"><span data-icon="shield"></span><span>LOCAL</span></div>
+  </aside>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="创意猎手首页"><span class="brand-mark" data-icon="sparkles"></span><span><strong>创意猎手<span class="brand-badge">BETA</span></strong><span class="brand-sub">BILIBILI CREATIVE HUNTER</span></span></a>
+      <div class="header-actions">
+        <span class="connection" id="connection-status"><i></i><span>本地工作空间</span></span>
+        <button id="refresh" class="button secondary" aria-label="刷新结果"><span data-icon="refresh"></span><span>刷新结果</span></button>
+        <button class="button primary" id="new-run" disabled><span data-icon="plus"></span><span id="new-run-label">开始新一轮</span></button>
+      </div>
+    </header>
+    <main>
+      <section class="intro">
+        <div><div class="eyebrow"><span class="eyebrow-line"></span>A LITTLE INSPIRATION, EVERY DAY</div><h1>好创意，<span>正在发生。</span><span class="heading-spark" data-icon="sparkles"></span></h1><p>从值得一看的视频里，找到值得一做的灵感。</p></div>
+        <div class="batch"><span class="batch-label"><span data-icon="calendar"></span>最近一轮发现</span><strong id="batch-date">正在读取…</strong><span class="model-badge" id="batch-model">本地灵感库</span></div>
+      </section>
+      <section class="stats" aria-label="本轮概览">
+        <button class="stat-card" data-view="all" aria-label="查看全部灵感"><span class="stat-icon mint" data-icon="layers"></span><span class="stat-body"><span class="stat-label">创意收录<span class="stat-arrow" data-icon="arrow-up-right"></span></span><strong id="stat-total">—</strong><small>从视频中提炼的好点子</small></span></button>
+        <button class="stat-card" data-view="pending" aria-label="查看待评阅灵感"><span class="stat-icon peach" data-icon="inbox"></span><span class="stat-body"><span class="stat-label">待你评阅<span class="stat-arrow" data-icon="arrow-up-right"></span></span><strong id="stat-pending">—</strong><small>你的判断，让下次发现更懂你</small></span></button>
+        <button class="stat-card" data-view="liked" aria-label="查看已认可灵感"><span class="stat-icon lavender" data-icon="heart"></span><span class="stat-body"><span class="stat-label">已认可<span class="stat-arrow" data-icon="arrow-up-right"></span></span><strong id="stat-liked">—</strong><small>值得继续打磨的灵感</small></span></button>
+        <div class="stat-card"><span class="stat-icon blue" data-icon="radar"></span><span class="stat-body"><span class="stat-label">合规候选</span><strong id="stat-pool">—</strong><small>近 24–96 小时 · 10万+ 播放</small></span></div>
+      </section>
+      <section class="job-panel" id="job-panel" hidden aria-label="采集任务状态"><div class="job-heading"><span data-icon="activity"></span><strong id="job-message" role="status"></strong></div><details><summary>查看运行日志</summary><pre id="logs"></pre></details></section>
+      <section class="connection-error" id="connection-error" hidden role="alert"><span data-icon="alert"></span><span id="connection-error-text"></span><button class="text-button" id="retry">重新连接</button></section>
+      <section class="workspace" id="workspace" aria-label="灵感工作区">
+        <aside class="library" aria-label="灵感列表与筛选">
+          <div class="library-title"><h2><span data-icon="grid"></span>我的灵感库 <span id="list-count" class="count-badge">—</span></h2><button id="reset-filters" class="text-button" hidden>重置筛选</button></div>
+          <label class="search"><span data-icon="search"></span><input id="search" type="search" placeholder="搜索创意、视频、UP主…" aria-label="搜索创意、视频或作者" autocomplete="off"><kbd>/</kbd></label>
+          <div class="filters"><select id="source" aria-label="内容分类"><option value="">全部内容</option><option>热门视频</option><option>AI生成与二次元</option><option>原神</option></select><select id="review" aria-label="反馈筛选"><option value="">全部状态</option><option value="pending">待评阅</option><option value="liked">已认可</option><option value="reviewed">已评阅</option></select></div>
+          <div class="list-toolbar"><span id="list-summary" role="status">正在整理你的灵感</span><label class="sort-label"><span data-icon="sort"></span><select id="sort" aria-label="灵感排序"><option value="default">默认排序</option><option value="views">播放量优先</option><option value="rating">我的评分优先</option><option value="recent">最新发布优先</option></select></label></div>
+          <div id="idea-list" class="idea-list" aria-busy="true"><div class="loading-state"><span class="loader"></span><p>正在整理灵感…</p></div></div>
+          <div class="library-note"><span data-icon="leaf"></span><span>多一点好奇，灵感就多一种可能。</span></div>
+        </aside>
+        <article id="detail" class="detail" aria-label="创意详情" aria-busy="true"><div class="loading-state"><span class="loader"></span><p>正在打开你的创意工作台…</p></div></article>
+      </section>
+      <footer><span><span data-icon="shield"></span>本地存储，安心创作<span class="footer-divider">·</span><span class="footer-extra">你的反馈只保存在这台电脑</span></span><span id="footer-info">让灵感有迹可循。</span></footer>
+    </main>
+  </div>
+  <dialog id="run-dialog" aria-labelledby="run-title" aria-describedby="run-description">
+    <form id="run-form">
+      <div class="dialog-head"><span class="dialog-icon" data-icon="sparkles"></span><button class="icon-button" type="button" id="close-dialog" aria-label="关闭新一轮发现窗口"><span data-icon="x"></span></button></div>
+      <div class="eyebrow">MAKE ROOM FOR NEW IDEAS</div><h2 id="run-title">下一份灵感，即将抵达。</h2>
+      <p id="run-description">从 B站公开视频中筛选，再由 DeepSeek 提炼创意。完成后自动显示新结果，原结果会备份。</p>
+      <label class="run-field" for="run-limit"><span>希望发现多少个创意？<small>建议从 8 个开始，留些时间细细看。</small></span><input id="run-limit" name="limit" type="number" min="1" max="50" value="8" required></label>
+      <details class="run-settings"><summary>自定义采集设置<span data-icon="chevron-down"></span></summary><label for="run-pool">候选池目标<input id="run-pool" name="pool" type="number" min="1" max="1000" value="300" required></label><label for="run-pages">每个入口最多扫描页数<input id="run-pages" name="pages" type="number" min="1" max="30" value="10" required></label></details>
+      <div class="run-note"><span data-icon="info"></span><span>分析需要几分钟，并使用已配置的 DeepSeek API 额度。没有合规内容或分析失败时，将保留当前结果。</span></div>
+      <button class="button primary" type="submit" id="confirm-run"><span data-icon="sparkles"></span><span>开始采集与分析</span><span data-icon="arrow-right"></span></button>
+    </form>
+  </dialog>
+  <div id="toast" role="status" aria-live="polite" hidden></div>
+  <noscript><div class="noscript">请启用 JavaScript 以使用灵感工作台。</div></noscript>
+</body>
+</html>

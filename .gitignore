@@ -1,0 +1,16 @@
+config.local.json
+.env
+.env.*
+__pycache__/
+*.pyc
+*.log
+state.sqlite3*
+/history/
+/workspace/
+/prompts/
+/result.json
+/smoke_result.json
+/.pending-result.json
+/.result-saving.json
+/*preview.png
+/hunter/session.py
